@@ -1,0 +1,25 @@
+# Local Postgres for the portfolio. Start: npm run db:up   Stop: npm run db:down
+# Port 5433 on this computer, so it can't clash with another Postgres on 5432.
+name: portfolio
+
+services:
+  db:
+    image: postgres:17
+    container_name: portfolio-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio
+      POSTGRES_DB: portfolio
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - portfolio-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  portfolio-db-data:
