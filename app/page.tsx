@@ -173,11 +173,10 @@ export default function Home() {
         <div className={`${wrap} py-20`}>
           <h2 className={`${sectionTitle} pb-3`}>Contact</h2>
           <p className="m-0 mb-5 text-[21px] leading-normal text-on-brand">
-            {contact.text}{" "}
-            {links.availableFrom ? (
-              <span className="text-white">Available from {links.availableFrom}.</span>
-            ) : (
-              <Placeholder small>[AVAILABLE FROM]</Placeholder>
+            {contact.text}
+            {/* Shown only when links.availableFrom is set in content/home.ts */}
+            {links.availableFrom && (
+              <span className="text-white"> Available from {links.availableFrom}.</span>
             )}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-3">
