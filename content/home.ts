@@ -1,0 +1,111 @@
+// All text on the home page. Edit here, not in the components.
+
+export const links = {
+  github: "https://github.com/DanaS99",
+  email: "danasobh164@gmail.com",
+  linkedin: "https://www.linkedin.com/in/dana-sobh-a26276227/" as string | null,
+  availableFrom: null as string | null, // TODO: the date Dana can start
+};
+
+export const intro = {
+  name: "Dana Sobh",
+  role: "Full-stack software engineer, AI products",
+  text: "I build AI search and scoring that works in Arabic and English, using .NET and Next.js. Based in Lebanon, working remotely.",
+};
+
+export const nav = [
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
+];
+
+export const influsense = {
+  name: "InfluSense",
+  url: "https://www.influsense.tech",
+  text: "An AI platform that helps brands find emerging creators on YouTube, Instagram, TikTok and Snapchat. I’m a full-stack developer on the team at Case Resolve Tech.",
+  stack: ".NET, Next.js, SQL Server, Azure, OpenAI",
+  note: "Pictures are illustrations with made-up data.",
+  large: [
+    {
+      id: "find-similar",
+      title: "Find Similar Creators",
+      href: "/projects/find-similar",
+      text: "Give it one creator a brand likes and it finds more with the same kind of content, in Arabic or English.",
+      highlight:
+        "I tested two versions and kept the simpler one, which worked better for Arabic creators.",
+      role: "Led the feature. Embeddings, vector search, .NET",
+    },
+    {
+      id: "scoring",
+      title: "AI creator scoring",
+      href: "/projects/scoring",
+      text: "Scores how well each creator fits a brand’s campaign and explains the ranking.",
+      highlight:
+        "The AI picks from fixed labels instead of inventing a number, and I re-run searches to compare the scores.",
+      role: "Co-developed. OpenAI, prompt design, evaluation, .NET",
+    },
+  ],
+  small: [
+    {
+      title: "Snapchat integration",
+      text: "A new platform for the product, with scoring that waits until a post’s views have settled.",
+      role: "Built end to end. API integration, SQL Server, Next.js",
+    },
+    {
+      title: "AI chatbot and watchlists",
+      text: "Ask questions about a report in plain words, then follow the creators you care about.",
+      role: "Led development. Tool-calling AI, .NET, Next.js",
+    },
+  ],
+};
+
+export const resumeAnalyzer = {
+  title: "AI Resume Analyzer",
+  text: "Upload a CV and AI scores it, checks how well hiring software can read it, and suggests what to fix.",
+  meta: "Side project. React, TypeScript, React Router, Puter. The picture uses a sample CV and sample scores.",
+  image: "/images/resume-analyzer.png",
+  imageAlt:
+    "AI Resume Analyzer feedback page showing a sample CV scored 82 out of 100, with scores for tone, content and structure",
+  demo: "https://ai-resume-analyzer-107-39mha.puter.site/",
+  code: "https://github.com/DanaS99/ai-resume-analyzer",
+};
+
+export const experience = [
+  {
+    when: "Sep 2025 to now",
+    title: "Full Stack Web Developer, Case Resolve Tech",
+    text: "I build AI features across the whole product, and I lead and mentor new developers as they learn the codebase and ship their first features.",
+  },
+  {
+    when: "Jun 2024 to Jan 2025",
+    title: "UI/UX and Frontend Developer Intern, Lead By Tech",
+    text: "Built web applications with React, Tailwind CSS and Laravel.",
+  },
+  {
+    when: "May 2022 to Dec 2022",
+    title: "Full Stack Web Developer, Reboost",
+    text: "Led development of a React website template that the team could reuse on future projects.",
+  },
+  {
+    when: "Dec 2021 to now",
+    title: "Programming Instructor",
+    text: "Taught more than 200 students, from children to university level, at Skillza Classes, Robomind and Al-Irfan Schools. Led a team of instructors at Skillza.",
+  },
+  {
+    when: "Education",
+    title: "Lebanese University",
+    text: "Bachelor’s in Communications and Computer Network Engineering, and first year of a master’s in information systems",
+  },
+];
+
+export const skills = [
+  { group: "Front end", items: "React, Next.js, TypeScript, Tailwind CSS" },
+  { group: "Backend", items: "C#, .NET, Python, SQL Server" },
+  { group: "AI", items: "OpenAI API, embeddings, vector search, LLM evaluation" },
+  { group: "Cloud and tools", items: "Azure, GitHub Actions, Git, Sentry, Figma" },
+];
+
+export const contact = {
+  text: "Open to remote full-stack and AI roles.",
+};

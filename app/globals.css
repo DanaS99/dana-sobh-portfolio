@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Colours and fonts from the sketch. The fonts come from next/font in app/layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-plex), var(--font-plex-arabic), sans-serif;
+
+  --color-brand: #1f45d6;
+  --color-brand-dark: #17349f;
+  --color-accent: #f2b705; /* highlights only */
+  --color-ink: #10151b;
+  --color-ink-2: #323b45;
+  --color-ink-3: #46505c;
+  --color-muted: #5a6572;
+  --color-page: #f3f5f7;
+  --color-line: #c3cbd4;
+  --color-track: #dde3ea;
+  --color-tint: #e3e9ff;
+  --color-on-brand: #e4eaff;
+  --color-on-brand-muted: #c6d2ff;
+  --color-on-brand-line: #b9c8ff;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  a {
+    color: var(--color-brand);
+  }
+
+  a:hover {
+    color: var(--color-brand-dark);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
