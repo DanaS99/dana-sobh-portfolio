@@ -15,14 +15,17 @@ const buttonStyles = {
 export function ButtonLink({
   href,
   variant,
+  download,
   children,
 }: {
   href: string;
   variant: keyof typeof buttonStyles;
+  /** File name to save as. Set it to download the file instead of opening it. */
+  download?: string;
   children: ReactNode;
 }) {
   return (
-    <a href={href} className={`${buttonBase} ${buttonStyles[variant]}`}>
+    <a href={href} download={download} className={`${buttonBase} ${buttonStyles[variant]}`}>
       {children}
     </a>
   );

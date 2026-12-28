@@ -2,6 +2,7 @@
 
 export const links = {
   github: "https://github.com/DanaS99",
+  cv: "/dana-sobh-cv.pdf", // public/dana-sobh-cv.pdf, made from _context/cv/dana-sobh-cv.html
   email: "danasobh164@gmail.com",
   linkedin: "https://www.linkedin.com/in/dana-sobh-a26276227/" as string | null,
   availableFrom: null as string | null, // TODO: the date Dana can start

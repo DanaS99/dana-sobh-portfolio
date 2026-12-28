@@ -39,8 +39,9 @@ export default function Home() {
               <p className="mt-2.5 mb-0 text-xl leading-normal text-on-brand">{intro.text}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              {/* TODO: link to the CV file once Dana adds it */}
-              <Placeholder>[DOWNLOAD CV]</Placeholder>
+              <ButtonLink href={links.cv} variant="light" download="Dana-Sobh-CV.pdf">
+                Download CV
+              </ButtonLink>
               <ButtonLink href={links.github} variant="outline">
                 GitHub
               </ButtonLink>
