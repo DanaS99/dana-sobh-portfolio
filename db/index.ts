@@ -12,4 +12,4 @@ const globalForDb = globalThis as unknown as { pg?: ReturnType<typeof postgres> 
 const client = globalForDb.pg ?? postgres(url, { max: 5 });
 if (process.env.NODE_ENV !== "production") globalForDb.pg = client;
 
-export const db = drizzle(client, { schema });
+export const db = drizzle(client, { schema, casing: "snake_case" });

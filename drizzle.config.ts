@@ -9,6 +9,7 @@ if (!url) throw new Error("DATABASE_URL is missing. Copy .env.example to .env.lo
 
 export default defineConfig({
   dialect: "postgresql",
+  casing: "snake_case", // introText in code, intro_text in the database
   schema: "./db/schema.ts",
   out: "./db/migrations",
   dbCredentials: { url },
