@@ -64,6 +64,7 @@ try {
     await tx.insert(s.siteSettings).values({
       name: home.intro.name,
       role: home.intro.role,
+      roleHighlight: home.intro.roleHighlight,
       introText: home.intro.text,
       email: home.links.email,
       githubUrl: home.links.github,
@@ -77,6 +78,7 @@ try {
       .insert(s.projects)
       .values({
         slug: "influsense",
+        label: home.influsense.label,
         title: home.influsense.name,
         text: home.influsense.text,
         stack: home.influsense.stack,
@@ -89,6 +91,7 @@ try {
     const ra = home.resumeAnalyzer;
     await tx.insert(s.projects).values({
       slug: "resume-analyzer",
+      label: ra.label,
       title: ra.title,
       text: ra.text,
       stack: ra.meta,
@@ -125,7 +128,12 @@ try {
 
     await tx
       .insert(s.experience)
-      .values(ordered(home.experience.map((e) => ({ period: e.when, title: e.title, text: e.text }))));
+      .values(ordered(home.experience.map((e) => ({
+          period: e.when,
+          title: e.title,
+          text: e.text,
+          points: "points" in e ? e.points : [],
+        })),));
     await tx.insert(s.skillGroups).values(ordered(home.skills.map((g) => ({ name: g.group, items: g.items }))));
 
     // Find Similar Creators page

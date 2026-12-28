@@ -10,8 +10,9 @@ export const links = {
 
 export const intro = {
   name: "Dana Sobh",
-  role: "Full-stack software engineer, AI products",
-  text: "I build AI search and scoring that works in Arabic and English, using .NET and Next.js. Based in Lebanon, working remotely.",
+  role: "Full-stack developer building AI-powered products.",
+  roleHighlight: "AI-powered products",
+  text: "From the database to the interface, with .NET and Next.js. Based in Lebanon, working remotely.",
 };
 
 export const nav = [
@@ -23,6 +24,7 @@ export const nav = [
 
 export const influsense = {
   name: "InfluSense",
+  label: "Case Resolve Tech · 2025 to now",
   url: "https://www.influsense.tech",
   text: "An AI platform that helps brands find emerging creators on YouTube, Instagram, TikTok and Snapchat. I’m a full-stack developer on the team at Case Resolve Tech.",
   stack: ".NET, Next.js, SQL Server, Azure, OpenAI",
@@ -63,8 +65,9 @@ export const influsense = {
 
 export const resumeAnalyzer = {
   title: "AI Resume Analyzer",
+  label: "Side project",
   text: "Upload a CV and AI scores it, checks how well hiring software can read it, and suggests what to fix.",
-  meta: "Side project. React, TypeScript, React Router, Puter. The picture uses a sample CV and sample scores.",
+  meta: "React, TypeScript, React Router, Puter. The picture uses a sample CV and sample scores.",
   image: "/images/resume-analyzer.png",
   imageAlt:
     "AI Resume Analyzer feedback page showing a sample CV scored 82 out of 100, with scores for tone, content and structure",
@@ -75,8 +78,15 @@ export const resumeAnalyzer = {
 export const experience = [
   {
     when: "Sep 2025 to now",
-    title: "Full Stack Web Developer, Case Resolve Tech",
-    text: "I build AI features across the whole product, and I lead and mentor new developers as they learn the codebase and ship their first features.",
+    title: "Full Stack & AI Developer, Case Resolve Tech",
+    text: "Part of the team building InfluSense, an AI platform for finding creators, from zero.",
+    points: [
+      "Work across the whole product: frontend, backend and database",
+      "Build AI search and scoring in Arabic and English",
+      "Connect outside platforms and AI services",
+      "Test features, trace problems and fix production issues",
+      "Lead and mentor new developers",
+    ],
   },
   {
     when: "Jun 2024 to Jan 2025",

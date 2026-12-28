@@ -35,7 +35,8 @@ export const siteSettings = pgTable(
   {
     id: smallint().primaryKey().default(1),
     name: text().notNull(),
-    role: text().notNull(),
+    role: text().notNull(), // The big headline.
+    roleHighlight: text(), // Part of the headline to mark in yellow, if any.
     introText: text().notNull(),
     email: text().notNull(),
     githubUrl: text().notNull(),
@@ -54,9 +55,10 @@ export const projects = pgTable(
   {
     id: id(),
     slug: text().notNull(),
+    label: text(), // Small line above the title, e.g. "Side project".
     title: text().notNull(),
     text: text().notNull(),
-    stack: text(), // Tech list, or the "Side project. ..." line.
+    stack: text(), // Tech list.
     note: text(), // e.g. "Pictures are illustrations with made-up data."
     url: text(), // Live site.
     demoUrl: text(),
@@ -98,6 +100,7 @@ export const experience = pgTable("experience", {
   period: text().notNull(), // e.g. "Sep 2025 to now", or "Education"
   title: text().notNull(),
   text: text().notNull(),
+  points: text().array().notNull().default(sql`'{}'::text[]`), // Optional bullet list under the text.
   sortOrder: sortOrder(),
   updatedAt: updatedAt(),
 });
