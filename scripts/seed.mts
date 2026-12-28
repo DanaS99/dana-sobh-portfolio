@@ -1,4 +1,4 @@
-// Copies the site text from content/*.ts into the database.
+// Copies the site text from db/seed-data/*.ts into the database.
 //   npm run db:seed            fills an empty database, and stops if there is already content
 //   npm run db:seed -- --reset replaces all content with the files (contact messages are kept)
 //
@@ -8,9 +8,9 @@ import { count } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
-import * as home from "../content/home.ts";
-import * as findSimilar from "../content/find-similar.ts";
-import * as scoring from "../content/scoring.ts";
+import * as home from "../db/seed-data/home.ts";
+import * as findSimilar from "../db/seed-data/find-similar.ts";
+import * as scoring from "../db/seed-data/scoring.ts";
 import * as s from "../db/schema.ts";
 
 nextEnv.loadEnvConfig(process.cwd());
@@ -51,7 +51,7 @@ try {
   const [{ rows }] = await db.select({ rows: count() }).from(s.siteSettings);
   if (rows > 0 && !reset) {
     console.log("The database already has content, so nothing was changed.");
-    console.log("To replace it with the text in content/*.ts, run: npm run db:seed -- --reset");
+    console.log("To replace it with the text in db/seed-data/*.ts, run: npm run db:seed -- --reset");
     process.exit(0);
   }
 

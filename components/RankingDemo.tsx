@@ -1,18 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { creators, sliders, type Weight } from "@/content/scoring";
+import type { ScoringDemo, Weight } from "@/db/queries";
 
 type Weights = Record<Weight, number>;
 
 /** Weighted average of the three signals, 0 to 100. */
-function score(c: (typeof creators)[number], w: Weights) {
+function score(c: ScoringDemo["creators"][number], w: Weights) {
   const sum = w.topic + w.country + w.language;
   if (sum === 0) return 0;
   return Math.round((c.topic * w.topic + c.country * w.country + c.language * w.language) / sum);
 }
 
-export function RankingDemo({ title, lead, note }: { title: string; lead: string; note: string }) {
+export function RankingDemo({
+  creators,
+  sliders,
+  title,
+  lead,
+  note,
+}: Pick<ScoringDemo, "creators" | "sliders"> & { title: string; lead: string; note: string }) {
   const [weights, setWeights] = useState<Weights>(
     () => Object.fromEntries(sliders.map((s) => [s.key, s.start])) as Weights,
   );
@@ -50,7 +56,7 @@ export function RankingDemo({ title, lead, note }: { title: string; lead: string
       <div className="flex min-w-0 flex-[1.5_1_460px] flex-col gap-2.5">
         <ol className="m-0 flex list-none flex-col gap-2.5 p-0" aria-label="Ranking">
           {ranking.map((c) => (
-            <li key={c.name} className="rounded-[10px] bg-white px-6 py-5">
+            <li key={c.id} className="rounded-[10px] bg-white px-6 py-5">
               <div className="flex items-baseline justify-between gap-5">
                 <div className="text-xl font-semibold">{c.name}</div>
                 <div className="text-[26px] font-bold tabular-nums">{c.score}</div>

@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { queries, topics, TOPICS_PER_QUERY } from "@/content/find-similar";
+import type { SearchQuery } from "@/db/queries";
 
 /** Pick a search; the five topics closest in meaning light up and get a line to the search. */
-export function SearchMap({ note }: { note: string }) {
+export function SearchMap({ queries, note }: { queries: SearchQuery[]; note: string }) {
   const [active, setActive] = useState(0);
   const query = queries[active];
-  const isNear = (i: number) => Math.floor(i / TOPICS_PER_QUERY) === active;
-  const near = topics.filter((_, i) => isNear(i));
+  // Each topic knows which search it belongs to (search_topics.query_id).
+  const topics = queries.flatMap((q, qi) => q.topics.map((t) => ({ ...t, queryIndex: qi })));
+  const near = query.topics;
 
   return (
     <div className="rounded-[14px] bg-brand p-5 text-white sm:p-7">
@@ -18,7 +19,7 @@ export function SearchMap({ note }: { note: string }) {
           const on = i === active;
           return (
             <button
-              key={q.label}
+              key={q.id}
               type="button"
               onClick={() => setActive(i)}
               aria-pressed={on}
@@ -42,7 +43,7 @@ export function SearchMap({ note }: { note: string }) {
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
             {near.map((t) => (
               <line
-                key={t.label}
+                key={t.id}
                 x1={query.x}
                 y1={query.y}
                 x2={t.x}
@@ -53,13 +54,13 @@ export function SearchMap({ note }: { note: string }) {
               />
             ))}
           </svg>
-          {topics.map((t, i) => (
+          {topics.map((t) => (
             <div
-              key={t.label}
+              key={t.id}
               lang={t.lang}
               dir={t.lang === "ar" ? "rtl" : undefined}
               className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-[5px] px-[11px] py-1 text-[17px] leading-[1.4] whitespace-nowrap transition-colors ${
-                isNear(i) ? "bg-white text-brand-dark" : "bg-brand text-on-brand-muted"
+                t.queryIndex === active ? "bg-white text-brand-dark" : "bg-brand text-on-brand-muted"
               }`}
               style={{ left: `${t.x}%`, top: `${t.y}%` }}
             >

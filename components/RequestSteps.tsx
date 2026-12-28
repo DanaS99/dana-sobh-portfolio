@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { steps } from "@/content/scoring";
+import type { ScoringDemo } from "@/db/queries";
 
 const columns = [
   { key: "what", label: "What happens" },
@@ -10,7 +10,7 @@ const columns = [
 ] as const;
 
 /** Four step buttons; the chosen step shows what happens, what goes wrong and the fix. */
-export function RequestSteps() {
+export function RequestSteps({ steps }: Pick<ScoringDemo, "steps">) {
   const [active, setActive] = useState(0);
   const step = steps[active];
 

@@ -1,4 +1,4 @@
-// All text and demo data on /projects/scoring.
+// Starting data for the database. npm run db:seed copies it in; the live site reads the database, not this file.
 
 export const page = {
   metaTitle: "AI creator scoring",

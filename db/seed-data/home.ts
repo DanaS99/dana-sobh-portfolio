@@ -1,4 +1,4 @@
-// All text on the home page. Edit here, not in the components.
+// Starting data for the database. npm run db:seed copies it in; the live site reads the database, not this file.
 
 export const links = {
   github: "https://github.com/DanaS99",

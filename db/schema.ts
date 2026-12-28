@@ -1,6 +1,6 @@
 // The database tables, written in TypeScript.
 // After changing this file: npm run db:generate (writes the SQL migration), then npm run db:migrate.
-import { sql } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   check,
   index,
@@ -241,3 +241,15 @@ export const messages = pgTable(
     index("messages_sender_idx").on(t.senderHash, t.createdAt),
   ],
 );
+
+// ---------------------------------------------------------------- Relations
+// Used by db.query (nested reads). They describe the foreign keys above to Drizzle and don't change the database.
+
+export const projectsRelations = relations(projects, ({ many }) => ({ features: many(features) }));
+export const featuresRelations = relations(features, ({ one }) => ({
+  project: one(projects, { fields: [features.projectId], references: [projects.id] }),
+}));
+export const searchQueriesRelations = relations(searchQueries, ({ many }) => ({ topics: many(searchTopics) }));
+export const searchTopicsRelations = relations(searchTopics, ({ one }) => ({
+  query: one(searchQueries, { fields: [searchTopics.queryId], references: [searchQueries.id] }),
+}));

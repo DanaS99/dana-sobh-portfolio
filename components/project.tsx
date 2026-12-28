@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { influsense } from "@/content/home";
 
 const linkStyle = "inline-block py-2.5 font-medium";
 
@@ -34,18 +33,24 @@ export function ProjectHero({ title, lead }: { title: string; lead: string }) {
   );
 }
 
-/** Role, product and stack. "Part of" is the same on every InfluSense page. */
-export function ProjectFacts({ facts }: { facts: { label: string; value: string }[] }) {
+/** Role, product and stack. "Part of" links to the product the feature belongs to. */
+export function ProjectFacts({
+  facts,
+  partOf,
+}: {
+  facts: { label: string; text: string }[];
+  partOf: { title: string; url: string | null };
+}) {
   const [role, ...rest] = facts;
   return (
     <div className="flex flex-wrap gap-x-16 gap-y-6 border-y border-line py-6 text-base">
-      <Fact label={role.label}>{role.value}</Fact>
+      <Fact label={role.label}>{role.text}</Fact>
       <Fact label="Part of">
-        <a href={influsense.url}>{influsense.name}</a>, by Case Resolve Tech
+        {partOf.url ? <a href={partOf.url}>{partOf.title}</a> : partOf.title}, by Case Resolve Tech
       </Fact>
       {rest.map((f) => (
         <Fact key={f.label} label={f.label}>
-          {f.value}
+          {f.text}
         </Fact>
       ))}
     </div>

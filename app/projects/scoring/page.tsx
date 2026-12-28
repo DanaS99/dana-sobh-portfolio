@@ -1,30 +1,46 @@
 import type { Metadata } from "next";
-import { page } from "@/content/scoring";
+import { getPageList, getPageText, getProject, getScoringDemo, textOf } from "@/db/queries";
 import { ProjectFacts, ProjectHero, ProjectShell, SideSection, projectH2 } from "@/components/project";
 import { RankingDemo } from "@/components/RankingDemo";
 import { RequestSteps } from "@/components/RequestSteps";
 
-export const metadata: Metadata = {
-  title: page.metaTitle,
-  description: page.lead,
-};
+const PAGE = "scoring";
 
-export default function ScoringPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const texts = await getPageText(PAGE);
+  return { title: textOf(texts, PAGE, "metaTitle"), description: textOf(texts, PAGE, "lead") };
+}
+
+export default async function ScoringPage() {
+  const [texts, facts, demo, influsense] = await Promise.all([
+    getPageText(PAGE),
+    getPageList(PAGE, "facts"),
+    getScoringDemo(),
+    getProject("influsense"),
+  ]);
+  const t = (key: string) => textOf(texts, PAGE, key);
+
   return (
     <ProjectShell>
-      <ProjectHero title={page.title} lead={page.lead} />
-      <ProjectFacts facts={page.facts} />
+      <ProjectHero title={t("title")} lead={t("lead")} />
+      <ProjectFacts facts={facts} partOf={influsense} />
 
       <section className="pt-16">
-        <h2 className={`${projectH2} mb-2`}>{page.stepsTitle}</h2>
-        <p className="m-0 mb-6 text-ink-3">{page.stepsLead}</p>
-        <RequestSteps />
+        <h2 className={`${projectH2} mb-2`}>{t("stepsTitle")}</h2>
+        <p className="m-0 mb-6 text-ink-3">{t("stepsLead")}</p>
+        <RequestSteps steps={demo.steps} />
       </section>
 
-      <RankingDemo title={page.rankingTitle} lead={page.rankingLead} note={page.rankingNote} />
+      <RankingDemo
+        creators={demo.creators}
+        sliders={demo.sliders}
+        title={t("rankingTitle")}
+        lead={t("rankingLead")}
+        note={t("rankingNote")}
+      />
 
-      <SideSection title={page.slowQuery.title}>
-        <p className="m-0">{page.slowQuery.text}</p>
+      <SideSection title={t("slowQueryTitle")}>
+        <p className="m-0">{t("slowQueryText")}</p>
       </SideSection>
     </ProjectShell>
   );
